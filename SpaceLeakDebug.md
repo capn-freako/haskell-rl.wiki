@@ -15,3 +15,27 @@ Using this function instead produced the heap profile shown below.
 
 ![Fig. 2 - Heap profile for `playNTimes'`.](img/a257476.png)
 
+A drastic improvement to be sure (an order of magnitude, in fact), but the "spikiness" of the heap profile suggests I'm still hanging on to stuff I don't need.
+To hone in on the source of these allocations (because the label, "primitive/basicUnsafe...," didn't really mean much to me), I turned to the profiling output.
+Here is that output sorted on *inherited allocations*:
+
+    .                                       individual      inherited
+    COST CENTRE                  entries  %time %alloc   %time %alloc
+    _________________________________________________________________
+    MAIN                               0    0.0    0.0   100.0  100.0
+     main                              0    0.0    0.0    92.9   96.1
+      getWins                          3    0.0    0.0    76.3   86.1
+       getWins.\                      12    0.0    0.0    76.3   86.1
+        playNTimes'                   12    0.0    0.0    75.9   85.6
+         playNTimes'.nxt              12    0.1    0.0    75.9   85.6
+          playNTimes'.nxt.wps'     12000    0.0    0.0    13.7   49.1
+           updateProbs             12000    0.1    0.1    13.7   49.1
+            updateProbs.adj        73109    0.4    0.1    13.4   48.9
+             basicUnsafeNew        73109    0.0    0.0     7.1   47.5
+              primitive            73109    7.1   47.5     7.1   47.5
+          play                     12000    0.0    0.0    60.2   35.3
+           unfoldM                 97109    0.4    0.2    60.2   35.3
+            play.step              97109    0.1    0.0    59.8   35.1
+             move                  97109    0.1    0.0    35.5   20.6
+             done                  97109    0.1    0.0    24.3   14.5
+    {snip}
