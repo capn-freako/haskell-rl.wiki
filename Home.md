@@ -1,4 +1,10 @@
-Welcome to the haskell-rl wiki!
+Welcome to the *haskell-rl* wiki!
 
-![Test](img/690b87f.ps)
-![Test2](img/690b87f.png)
+The *haskell-rl* project is about doing reinforcement learning in Haskell.  
+And this wiki is intended as a convenient starting point.
+
+# Contents
+
+## Design Notes
+
+- [Space efficiency of the `Traversal` based design paradigm](SpaceLeakDebug)
