@@ -78,7 +78,7 @@ I'll have to try doubling the run length and see what happens.
 
 1. When both *learner* and *opponent* are model based (third plot, above), it looks like the *greedy learner* has the clear advantage.
 
-**ToDo Items:**
+## ToDo Items
 
 1. Double the run length and observe the effect of this on the first plot.
 
