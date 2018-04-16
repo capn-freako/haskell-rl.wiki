@@ -54,7 +54,7 @@ Here are some things we could try, to help answer these questions:
 1. _Let the opponent begin the game._
 1. _Add a plot showing **cummulative wins**, as this is the true goal of reinforcement learning._
 
-The plots, below, show the effect of letting the opponent begin the game.
+The plots below show the effect of letting the opponent begin the game.
 They also:
 
 - Have an additional trace: the cumulative number of learner wins.
@@ -66,4 +66,19 @@ They also:
 
 ![Model Base (Both)](img/plot3d.png)
 
+## Observations
+
+1. With the opponent starting the game, the _? vs. Greedy_ plots aren't very interesting, and I haven't plotted them.  
+(They all decay to zero almost immediately.)
+
+1. In the second plot, above, we see the first signs of the *explorer* clearly outperforming the *greedy learner*.
+
+1. In the first plot, above, the *explorer* appears to be gaining on the *greedy learner*.
+I'll have to try doubling the run length and see what happens.
+
+1. When both *learner* and *opponent* are model based (third plot, above), it looks like the *greedy learner* has the clear advantage.
+
+**ToDo Items:**
+
+1. Double the run length and observe the effect of this on the first plot.
 
