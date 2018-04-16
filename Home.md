@@ -8,3 +8,4 @@ And this wiki is intended as a convenient starting point.
 ## Design Notes
 
 - [Space efficiency of the `Traversal` based design paradigm](SpaceLeakDebug)
+- [Experimenting with the tic-tac-toe example](TicTacToe)
